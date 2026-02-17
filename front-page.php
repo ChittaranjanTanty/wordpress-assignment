@@ -58,6 +58,97 @@
 
     </section>
 
+
+    <!-- Brand Section -->
+<?php
+$logos = array(
+    get_field('brand_logo_1'),
+    get_field('brand_logo_2'),
+    get_field('brand_logo_3'),
+    get_field('brand_logo_4'),
+    get_field('brand_logo_5'),
+);
+
+$filtered_logos = array_filter($logos);
+?>
+
+<?php if($filtered_logos): ?>
+<section class="brands">
+    <div class="brands-wrapper">
+
+        <?php foreach($filtered_logos as $logo): ?>
+            <div class="brand-item">
+                <img src="<?php echo $logo['url']; ?>" alt="">
+            </div>
+        <?php endforeach; ?>
+
+    </div>
+</section>
+<?php endif; ?>
+
+
+
+    <!-- New Arrivals Section -->
+<section class="new-arrivals">
+
+    <h2>NEW ARRIVALS</h2>
+
+    <?php
+    $category_id = get_field('select_collection');
+
+    if($category_id):
+
+        $args = array(
+            'post_type' => 'product',
+            'posts_per_page' => 2,
+            'tax_query' => array(
+                array(
+                    'taxonomy' => 'product_cat',
+                    'field' => 'term_id',
+                    'terms' => $category_id,
+                ),
+            ),
+        );
+
+    else:
+
+        // fallback if nothing selected
+        $args = array(
+            'post_type' => 'product',
+            'posts_per_page' => 2,
+        );
+
+    endif;
+
+    $query = new WP_Query($args);
+
+    if($query->have_posts()):
+        echo '<div class="products-grid">';
+        while($query->have_posts()): $query->the_post();
+            global $product;
+    ?>
+
+            <div class="product-card">
+                <?php the_post_thumbnail('medium'); ?>
+                <h3><?php the_title(); ?></h3>
+
+                <div class="price">
+                    <?php echo $product->get_price_html(); ?>
+                </div>
+            </div>
+
+    <?php
+        endwhile;
+        echo '</div>';
+    endif;
+
+    wp_reset_postdata();
+    ?>
+
+</section>
+
+
+
 </div>
 
 <?php get_footer(); ?>

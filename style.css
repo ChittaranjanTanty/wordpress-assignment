@@ -105,3 +105,61 @@ body {
     display: block;
 }
 
+.new-arrivals {
+    padding: 20px;
+    background: white;
+}
+
+.new-arrivals h2 {
+    text-align: center;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.products-grid {
+    display: flex;
+    gap: 15px;
+}
+
+.product-card {
+    width: 50%;
+}
+
+.product-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.product-card h3 {
+    font-size: 14px;
+    margin: 10px 0 5px;
+}
+
+.price {
+    font-weight: bold;
+}
+
+/* Brand Section */
+
+.brands {
+    background: black;
+    padding: 25px 0;
+}
+
+.brands-wrapper {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.brand-item img {
+    max-height: 40px;
+    width: auto;
+}
+
+
+
+
+
