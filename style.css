@@ -1,0 +1,107 @@
+/*
+Theme Name: Toposel Mobile Theme
+*/
+
+body {
+    margin: 0;
+    background: #e5e5e5;
+    font-family: 'Inter', sans-serif;
+}
+
+.container {
+    max-width: 430px;
+    margin: 0 auto;
+    background: white;
+}
+
+/* Announcement Bar */
+.announcement {
+    background: black;
+    color: white;
+    text-align: center;
+    font-size: 12px;
+    padding: 8px;
+}
+
+/* Header */
+.mobile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    font-weight: 900;
+    font-size: 18px;
+}
+
+.header-icons span {
+    margin-left: 12px;
+}
+
+/* Hero */
+.hero {
+    padding: 20px;
+    background: #f5f5f5;
+}
+
+.hero-text h1 {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 15px;
+}
+
+.hero-text p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.hero-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: black;
+    color: white;
+    padding: 14px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.hero-stats div {
+    width: 50%;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.hero-stats div:last-child {
+    width: 100%;
+}
+
+.hero-stats strong {
+    display: block;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.hero-stats span {
+    font-size: 12px;
+    color: #777;
+}
+
+.hero-image img {
+    width: 100%;
+    display: block;
+}
+
